@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faza Alega Yahya | UI/UX Designer & Web Developer</title>
+  <meta name="description" content="Portfolio of Faza Alega Yahya, UI/UX designer and web developer. Case studies in UI/UX design and information systems built with PHP and MySQL." />
+  <meta property="og:title" content="Faza Alega Yahya | UI/UX Designer & Web Developer" />
+  <meta property="og:description" content="UI/UX case studies and information systems I designed and built." />
+  <meta property="og:image" content="assets/img/klinik.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07090c;
+      --surface: #0e1217;
+      --surface-2: #141a21;
+      --line: #1f2731;
+      --text: #e6edf3;
+      --muted: #8b98a7;
+      --cyan: #22d3ee;
+      --pink: #f472b6;
+      --yellow: #facc15;
+      --radius: 14px;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { background: var(--bg); color: var(--text); font-family: "Inter", system-ui, sans-serif; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+      background:
+        radial-gradient(600px 400px at 85% -5%, rgba(34, 211, 238, 0.10), transparent 70%),
+        radial-gradient(500px 400px at -5% 40%, rgba(244, 114, 182, 0.06), transparent 70%),
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px) 0 0 / 100% 48px,
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px) 0 0 / 48px 100%; }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    .mono { font-family: "JetBrains Mono", monospace; }
+    h1, h2, h3 { font-family: "Space Grotesk", sans-serif; line-height: 1.15; letter-spacing: -0.01em; }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 4px; }
+
+    /* Nav */
+    .nav { position: sticky; top: 0; z-index: 50; background: rgba(7, 9, 12, 0.78); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-family: "JetBrains Mono", monospace; font-weight: 600; color: var(--cyan); text-decoration: none; font-size: 15px; }
+    .logo span { color: var(--muted); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: var(--text); }
+    .menu-btn { display: none; background: none; border: 1px solid var(--line); color: var(--text); border-radius: 8px; padding: 6px 10px; font: inherit; font-size: 14px; cursor: pointer; }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 15px; text-decoration: none; transition: transform .15s, background .2s, border-color .2s; border: 1px solid transparent; cursor: pointer; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--cyan); color: #04141a; }
+    .btn-primary:hover { background: #67e8f9; }
+    .btn-ghost { border-color: var(--line); color: var(--text); background: var(--surface); }
+    .btn-ghost:hover { border-color: var(--pink); }
+
+    /* Hero */
+    .hero { padding: 96px 0 80px; }
+    .hero .wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: center; }
+    .eyebrow { font-family: "JetBrains Mono", monospace; color: var(--pink); font-size: 13px; letter-spacing: .04em; margin-bottom: 18px; display: inline-flex; align-items: center; gap: 8px; }
+    .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 10px #34d399; }
+    .hero h1 { font-size: clamp(40px, 6.4vw, 72px); font-weight: 700; margin-bottom: 14px; }
+    .hero h1 .accent { color: var(--cyan); }
+    .hero .role { font-size: clamp(18px, 2.2vw, 22px); color: var(--text); font-weight: 500; margin-bottom: 16px; }
+    .hero p.lead { color: var(--muted); max-width: 560px; margin-bottom: 30px; }
+    .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .portrait { position: relative; aspect-ratio: 1 / 1; max-width: 400px; margin-left: auto; border-radius: 24px; background: linear-gradient(160deg, var(--surface-2), var(--surface)); border: 1px solid var(--line); overflow: hidden; }
+    .portrait::after { display: none;  content: ""; position: absolute; inset: auto -20% -40% -20%; height: 70%; background: radial-gradient(closest-side, rgba(34,211,238,.25), transparent); }
+    .portrait img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; }
+    .portrait .tag { position: absolute; z-index: 2; left: 16px; bottom: 16px; background: rgba(7,9,12,.85); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 12px; }
+    .portrait .tag b { display: block; font-size: 13px; color: var(--text); }
+    .portrait .tag span { color: var(--muted); }
+
+    /* Sections */
+    section { padding: 80px 0; }
+    .sec-head { margin-bottom: 36px; }
+    .sec-head .num { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--cyan); margin-bottom: 8px; }
+    .sec-head h2 { font-size: clamp(28px, 4vw, 40px); }
+    .sec-head p { color: var(--muted); margin-top: 10px; max-width: 620px; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; }
+    .about-grid p { color: #c4cdd6; margin-bottom: 16px; }
+    .facts { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: grid; gap: 18px; align-content: start; }
+    .facts div span { display: block; font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+    .facts div b { font-weight: 600; }
+
+    /* Skills */
+    .skill-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+    .skill-card h3 { font-size: 18px; margin-bottom: 4px; }
+    .skill-card p { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+    .chips li { font-size: 13px; padding: 5px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); }
+
+    /* Projects */
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+    .filter { font: inherit; font-size: 14px; font-weight: 500; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; transition: all .2s; }
+    .filter:hover { color: var(--text); }
+    .filter[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .filter .count { opacity: .6; margin-left: 4px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; text-align: left; font: inherit; color: inherit; cursor: pointer; transition: border-color .2s, transform .2s; padding: 0; }
+    .card:hover { border-color: var(--cyan); transform: translateY(-3px); }
+    .card .thumb { aspect-ratio: 16 / 10; background: var(--surface-2); overflow: hidden; position: relative; }
+    .card .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: transform .5s; }
+    .modal-media img { object-fit: contain; }
+    .card:hover .thumb img { transform: scale(1.04); }
+    .card .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card .kind { font-family: "JetBrains Mono", monospace; font-size: 12px; }
+    .card h3 { font-size: 20px; }
+    .card .sum { color: var(--muted); font-size: 14px; flex: 1; }
+    .card .foot { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 13px; color: var(--muted); }
+    .card .foot .more { color: var(--cyan); font-weight: 600; }
+    .badge { display: inline-block; font-size: 11px; font-family: "JetBrains Mono", monospace; padding: 3px 8px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); }
+
+    /* Generated cover for projects without screenshots */
+    .cover { position: absolute; inset: 0; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+    .cover .win { flex: 1; border-radius: 10px; border: 1px solid var(--line); background: #0a0d11; display: flex; flex-direction: column; overflow: hidden; }
+    .cover .bar { height: 22px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 5px; padding: 0 9px; }
+    .cover .bar i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
+    .cover .inner { flex: 1; display: grid; grid-template-columns: 22% 1fr; }
+    .cover .side { border-right: 1px solid var(--line); padding: 10px 8px; display: grid; gap: 7px; align-content: start; }
+    .cover .side span { height: 6px; border-radius: 3px; background: var(--line); }
+    .cover .side span:first-child { background: var(--c); opacity: .8; }
+    .cover .main { padding: 12px; display: grid; gap: 8px; align-content: start; }
+    .cover .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .cover .stats span { height: 26px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); }
+    .cover .stats span:first-child { border-color: var(--c); }
+    .cover .rows span { display: block; height: 7px; border-radius: 3px; background: var(--line); margin-bottom: 7px; }
+    .cover .rows span:nth-child(odd) { width: 88%; } .cover .rows span:nth-child(3n) { width: 70%; }
+    .cover .label { position: absolute; right: 26px; bottom: 26px; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 22px; color: var(--c); text-shadow: 0 2px 16px #000; }
+
+    /* Experience */
+    .timeline { list-style: none; position: relative; display: grid; gap: 18px; }
+    .timeline::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+    .timeline > li { position: relative; padding-left: 36px; }
+    .timeline > li::before { content: ""; position: absolute; left: 0; top: 24px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 2px solid var(--cyan); }
+    .xp { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }
+    .xp .top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+    .xp h3 { font-size: 19px; }
+    .xp .date { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--muted); }
+    .xp .org { color: var(--cyan); font-weight: 500; margin: 2px 0 10px; font-size: 15px; }
+    .xp .org .badge { margin-left: 8px; vertical-align: middle; }
+    .xp ul { padding-left: 18px; color: #c4cdd6; font-size: 15px; display: grid; gap: 4px; }
+
+    /* Certificates */
+    .certs { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+    .cert { display: flex; gap: 14px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; text-decoration: none; transition: border-color .2s; }
+    .cert:hover { border-color: var(--yellow); }
+    .cert .logo-box { width: 48px; height: 48px; flex-shrink: 0; border-radius: 10px; background: #fff; display: grid; place-items: center; overflow: hidden; font-family: "JetBrains Mono", monospace; font-weight: 600; font-size: 12px; color: #0b2a4a; }
+    .cert .logo-box img { width: 40px; height: 40px; object-fit: contain; }
+    .cert h3 { font-family: "Inter", sans-serif; font-size: 15px; font-weight: 600; line-height: 1.35; }
+    .cert p { font-size: 13px; color: var(--muted); }
+
+    /* Contact */
+    .contact-box { background: linear-gradient(135deg, var(--surface-2), var(--surface)); border: 1px solid var(--line); border-radius: 20px; padding: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .contact-box h2 { font-size: clamp(28px, 4vw, 40px); margin-bottom: 12px; }
+    .contact-box > div > p { color: var(--muted); margin-bottom: 24px; }
+    .links { list-style: none; display: grid; gap: 12px; }
+    .links a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; background: var(--bg); transition: border-color .2s; }
+    .links a:hover { border-color: var(--cyan); }
+    .links span { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted); }
+    .links b { font-weight: 500; word-break: break-all; text-align: right; }
+    form { display: grid; gap: 12px; }
+    label { font-size: 13px; color: var(--muted); display: grid; gap: 6px; }
+    input, textarea { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+    input:focus, textarea:focus { outline: none; border-color: var(--cyan); }
+    footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    /* Modal */
+    dialog { border: 1px solid var(--line); border-radius: 18px; background: var(--surface); color: var(--text); width: min(860px, calc(100% - 32px)); max-height: calc(100% - 48px); padding: 0; margin: auto; }
+    dialog::backdrop { background: rgba(0, 0, 0, .72); backdrop-filter: blur(4px); }
+    .modal-media { aspect-ratio: 16 / 8; background: var(--surface-2); position: relative; overflow: hidden; }
+    .modal-media img { width: 100%; height: 100%; object-fit: cover; }
+    .modal-body { padding: 28px 32px 32px; }
+    .modal-body .kind { font-family: "JetBrains Mono", monospace; font-size: 13px; margin-bottom: 6px; }
+    .modal-body h2 { font-size: 30px; margin-bottom: 12px; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .modal-body h4 { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 20px 0 8px; font-weight: 600; }
+    .modal-body p, .modal-body li { color: #c4cdd6; }
+    .modal-body ul { padding-left: 18px; display: grid; gap: 4px; }
+    .modal-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+    .close { position: absolute; top: 14px; right: 14px; z-index: 3; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: rgba(7,9,12,.85); color: var(--text); font-size: 20px; cursor: pointer; }
+    .note { font-size: 13px; color: var(--muted); font-style: italic; }
+
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+    @media (max-width: 860px) {
+      .hero { padding: 56px 0 48px; }
+      .hero .wrap, .about-grid, .contact-box { grid-template-columns: 1fr; }
+      .portrait { margin: 0 auto; max-width: 300px; order: -1; }
+      .skill-groups { grid-template-columns: 1fr; }
+      .contact-box { padding: 28px 22px; }
+      section { padding: 56px 0; }
+      .menu-btn { display: block; }
+      .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px 24px 16px; }
+      .nav-links.open { display: flex; }
+      .nav-links a { display: block; padding: 10px 0; font-size: 16px; }
+      .grid { grid-template-columns: 1fr; }
+      .modal-body { padding: 22px 20px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Main">
+    <div class="wrap">
+      <a href="#top" class="logo">faza<span>.alega</span></a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="top">
+    <header class="hero">
+      <div class="wrap">
+        <div class="reveal">
+          <div class="eyebrow"><span class="dot"></span>Open to internships &amp; junior roles</div>
+          <h1>Faza Alega <span class="accent">Yahya</span></h1>
+          <p class="role">UI/UX Designer &amp; Web Developer</p>
+          <p class="lead">I design interfaces in Figma and build them into working web systems with PHP and MySQL. Informatics Engineering student at Universitas Pamulang.</p>
+          <div class="cta">
+            <a href="#projects" class="btn btn-primary">View projects →</a>
+            <a href="CV-Faza-Alega-Yahya.pdf" download class="btn btn-ghost">Download CV</a>
+          </div>
+        </div>
+        <div class="portrait reveal">
+          <img src="assets/img/faza.jpg" alt="Portrait of Faza Alega Yahya" />
+          <div class="tag"><b>Faza Alega Yahya</b><span>Depok, Indonesia</span></div>
+        </div>
+      </div>
+    </header>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="num">01 / about</div>
+          <h2>Designer who can build what he designs</h2>
+        </div>
+        <div class="about-grid">
+          <div class="reveal">
+            <p>I'm an Informatics Engineering student who works on both sides of a product: understanding users and designing the interface, then turning that design into a system that actually runs.</p>
+            <p>On the design side, I've worked through UI/UX case studies at the Dibimbing.id bootcamp and was the UI/UX designer in a 3-person team building a product e-catalogue for CV Sekartama Contraction during my Kerja Praktek internship.</p>
+            <p>On the build side, I develop information systems in PHP and MySQL, including a QR-code attendance system for a vocational school and a foreign exchange transaction system for a money changer as my thesis.</p>
+          </div>
+          <div class="facts reveal">
+            <div><span>education</span><b>Informatics Engineering, Universitas Pamulang</b><br><small style="color:var(--muted)">2023 – 2027 (expected) · GPA 3.62</small></div>
+            <div><span>focus</span><b>UI/UX design · Web development</b></div>
+            <div><span>based in</span><b>Depok, Indonesia</b></div>
+            <div><span>languages</span><b>Indonesian (native), English (intermediate)</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="num">02 / skills</div>
+          <h2>What I work with</h2>
+        </div>
+        <div class="skill-groups">
+          <div class="skill-card reveal">
+            <h3>UI/UX Design</h3>
+            <p>From research to a tested prototype.</p>
+            <ul class="chips"><li>User research</li><li>Personas</li><li>User flow</li><li>Wireframing</li><li>Prototyping</li><li>Design systems</li><li>Usability testing</li></ul>
+          </div>
+          <div class="skill-card reveal">
+            <h3>Development</h3>
+            <p>Web information systems and mobile apps.</p>
+            <ul class="chips"><li>HTML</li><li>Flutter</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>MySQL</li><li>Tailwind CSS</li><li>REST API</li></ul>
+          </div>
+          <div class="skill-card reveal">
+            <h3>Tools</h3>
+            <p>Day-to-day toolkit.</p>
+            <ul class="chips"><li>Figma</li><li>FigJam</li><li>Balsamiq</li><li>Canva</li><li>Git &amp; GitHub</li><li>VS Code</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="num">03 / projects</div>
+          <h2>Selected work</h2>
+          <p>Click a project to see the problem, my role and what I built.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter projects" id="filters"></div>
+        <div class="grid" id="projectGrid"></div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="num">04 / experience</div>
+          <h2>Experience</h2>
+        </div>
+        <ol class="timeline">
+          <li class="reveal"><div class="xp">
+            <div class="top"><h3>UI/UX Designer</h3><span class="date">Apr 2026 – May 2026</span></div>
+            <div class="org">CV Sekartama Contraction <span class="badge">Internship · Kerja Praktek</span></div>
+            <ul>
+              <li>Sole UI/UX designer in a 3-person team building a product e-catalogue system for the company's sales team.</li>
+              <li>Designed web interfaces and Figma prototypes for searching, filtering and presenting products to clients.</li>
+              <li>Set up a component library and navigation structure to keep screens consistent.</li>
+            </ul>
+          </div></li>
+          <li class="reveal"><div class="xp">
+            <div class="top"><h3>Full-Stack Web Developer</h3><span class="date">Sep 2025 – Jan 2026</span></div>
+            <div class="org">SMK Islamiyah Ciledug</div>
+            <ul>
+              <li>Designed and built a QR-code attendance web system, from user flow and UI to database, using PHP and MySQL.</li>
+              <li>Added automatic attendance notifications to parents, replacing manual absence reports.</li>
+            </ul>
+          </div></li>
+          <li class="reveal"><div class="xp">
+            <div class="top"><h3>UI/UX Designer</h3><span class="date">Apr 2025 – Dec 2025</span></div>
+            <div class="org">Informatics Study Club, Universitas Pamulang <span class="badge">Organization</span></div>
+            <ul>
+              <li>Led design workshops for club members and set up a shared Figma component library.</li>
+              <li>Designed mobile and web interfaces and prototypes for national UI/UX competitions.</li>
+            </ul>
+          </div></li>
+          <li class="reveal"><div class="xp">
+            <div class="top"><h3>Design &amp; Data Assistant</h3><span class="date">Jul 2022 – Oct 2022</span></div>
+            <div class="org">PT Miftah Putra Mandiri</div>
+            <ul>
+              <li>Designed presentation decks and promotional banners for company events.</li>
+              <li>Entered and validated customer data for housing purchases.</li>
+            </ul>
+          </div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="certificates">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="num">05 / certificates</div>
+          <h2>Certificates</h2>
+        </div>
+        <div class="certs">
+          <a class="cert reveal" href="assets/certs/dibimbing-uiux.pdf" target="_blank" rel="noopener">
+            <div class="logo-box"><img src="assets/logos/dibimbing.webp" alt="" /></div>
+            <div><h3>Digital Skill Fair: UI/UX Design (DSF 37, 38, 48) &amp; UI/UX Design Mastery</h3><p>Dibimbing.id · 2025 – Feb 2026</p></div>
+          </a>
+          <a class="cert reveal" href="assets/certs/myskill-uiux.pdf" target="_blank" rel="noopener">
+            <div class="logo-box"><img src="assets/logos/myskill.png" alt="" /></div>
+            <div><h3>UI/UX Design Introduction</h3><p>MySkill · Feb 2026</p></div>
+          </a>
+          <a class="cert reveal" href="assets/certs/utara.pdf" target="_blank" rel="noopener">
+            <div class="logo-box"><img src="assets/logos/utara.png" alt="" /></div>
+            <div><h3>Boost Your Business with Smart UI/UX Strategies</h3><p>Utara Design · Apr 2025</p></div>
+          </a>
+          <a class="cert reveal" href="assets/certs/wongdev-unsri.pdf" target="_blank" rel="noopener">
+            <div class="logo-box">BEM</div>
+            <div><h3>Teknologi untuk UI/UX (WongDev Webinar)</h3><p>BEM KM Fasilkom UNSRI · Mar 2025</p></div>
+          </a>
+          <a class="cert reveal" href="assets/certs/ccna-srwe.pdf" target="_blank" rel="noopener">
+            <div class="logo-box">CCNA</div>
+            <div><h3>CCNA: Switching, Routing, and Wireless Essentials</h3><p>Cisco Networking Academy · Sep 2026</p></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-box reveal">
+          <div>
+            <div class="sec-head" style="margin-bottom:0"><div class="num">06 / contact</div></div>
+            <h2>Let's work together</h2>
+            <p>Open to internships, junior UI/UX or web developer roles, and freelance projects.</p>
+            <ul class="links">
+              <li><a href="mailto:fazaalega14@gmail.com"><span>email</span><b>fazaalega14@gmail.com</b></a></li>
+              <li><a href="https://www.linkedin.com/in/faza-alega-yahya-36987130a/" target="_blank" rel="noopener"><span>linkedin</span><b>faza-alega-yahya</b></a></li>
+              <li><a href="https://instagram.com/fazaalega" target="_blank" rel="noopener"><span>instagram</span><b>@fazaalega</b></a></li>
+            </ul>
+          </div>
+          <form id="contactForm">
+            <label>Your name<input type="text" id="name" required autocomplete="name" /></label>
+            <label>Message<textarea id="message" rows="6" required></textarea></label>
+            <button type="submit" class="btn btn-primary" style="justify-content:center">Send via email</button>
+            <p class="note">Opens your email app with the message filled in.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Faza Alega Yahya</span>
+      <span class="mono">Designed &amp; built by Faza</span>
+    </div>
+  </footer>
+
+  <dialog id="projectModal" aria-labelledby="modalTitle">
+    <button class="close" id="closeModal" aria-label="Close">×</button>
+    <div class="modal-media" id="modalMedia"></div>
+    <div class="modal-body" id="modalBody"></div>
+  </dialog>
+
+  <script>
+    // ===== PROJECT DATA =====
+    // To add a project: copy one object below and fill it in.
+    // image: path to a screenshot in assets/img/ (leave "" to show a generated cover).
+    // links: [{ label: "Live demo", url: "https://..." }, ...]
+    const CATEGORIES = { uiux: "UI/UX", sys: "Information System" };
+    const COLORS = { uiux: "#f472b6", sys: "#22d3ee" };
+
+    const projects = [
+      {
+        id: "valas",
+        title: "Foreign Exchange Transaction System",
+        category: "sys",
+        context: "Thesis · PT Valuta Sukses Mandiri",
+        year: "2026",
+        role: "Solo · design, front-end, back-end",
+        image: "assets/img/valas.jpg",
+        note: "Internal company system, so there is no public demo.",
+        coverLabel: "VALAS",
+        summary: "Replaces paper receipts and Excel recaps at a money changer, and flags customers who pass the USD 10,000 monthly threshold.",
+        problem: "At PT Valuta Sukses Mandiri, a money changer, transactions were written on paper receipts and then re-typed into Excel. Observation and interviews showed this caused double entries and took time, because every transaction had to be entered one by one.",
+        solution: "A web system where staff record each transaction once. It accumulates every customer's transactions per month and marks customers who exceed USD 10,000 as passing the threshold.",
+        features: ["Transaction entry", "Monthly threshold monitoring (USD 10,000)", "Exchange rate management", "Transaction correction", "Export to Excel"],
+        stack: ["PHP Native", "MySQL"],
+        links: []
+      },
+      {
+        id: "rekrutmen",
+        title: "Recruitment System with SAW Decision Support",
+        category: "sys",
+        context: "Course project",
+        year: "2026",
+        role: "Solo",
+        image: "assets/img/rekrutmen.jpg",
+        coverLabel: "SPK · SAW",
+        summary: "Job applicants apply online, and HR sees them ranked automatically with the Simple Additive Weighting method.",
+        problem: "Screening applicants by hand makes it slow and inconsistent for HR to decide who to shortlist.",
+        solution: "A recruitment system where companies open job postings and applicants apply online. The system ranks applicants with the Simple Additive Weighting (SAW) method, using weighted criteria such as GPA and work experience, so HR can see the ranking directly.",
+        features: ["Apply for job openings", "Open and manage job openings", "Automatic applicant ranking (SAW)", "Recruitment statistics"],
+        stack: ["PHP Native", "SAW method"],
+        links: []
+      },
+      {
+        id: "qr",
+        title: "QR-Code Attendance System",
+        category: "sys",
+        context: "SMK Islamiyah Ciledug",
+        year: "2025 – 2026",
+        role: "Full-stack developer & UI designer",
+        image: "assets/img/qr-attendance.jpg",
+        coverLabel: "QR ATTEND",
+        summary: "Students check in with a QR code, and parents are notified about attendance automatically.",
+        problem: "The school recorded attendance manually and had to inform parents about absences one by one.",
+        solution: "A web-based attendance system where students check in by scanning a QR code. Attendance is stored in a database and parents receive automatic notifications.",
+        features: ["QR-code check-in", "Attendance records and recap", "Automatic notifications to parents"],
+        stack: ["PHP", "MySQL"],
+        links: []
+      },
+      {
+        id: "klinik",
+        title: "Klinik Budhi Pratama",
+        category: "uiux",
+        context: "Bootcamp case study · Dibimbing.id",
+        year: "2025",
+        role: "UI/UX designer",
+        image: "assets/img/klinik.png",
+        summary: "Website redesign for a clinic, focused on simplifying the multi-step patient registration forms.",
+        problem: "Registering as a patient on the clinic website took several long form steps.",
+        solution: "Redesigned the website and its registration flow, simplifying the multi-step forms and presenting clinic services and doctors more clearly.",
+        features: ["Redesigned registration flow", "Service and doctor listing", "Responsive web and mobile layout"],
+        stack: ["Figma"],
+        links: [{ label: "Case study on LinkedIn", url: "https://www.linkedin.com/posts/faza-alega-yahya-36987130a_dibimbing-digitalskillfair38-facultyofproductdesign-activity-7320090135738421249-PYtz" }]
+      },
+      {
+        id: "laundryku",
+        title: "Laundryku",
+        category: "uiux",
+        context: "Bootcamp case study · Dibimbing.id",
+        year: "2025",
+        role: "UI/UX designer & researcher",
+        image: "assets/img/laundryku.png",
+        summary: "Laundry service app designed from user interviews, personas and a reusable component library.",
+        problem: "Customers need an easy way to order laundry pickup and track their orders.",
+        solution: "Interviewed users, summarized the findings into personas, and designed the app with a reusable component library across several iterations.",
+        features: ["User interviews and personas", "Ordering and pickup flow", "Reusable component library"],
+        stack: ["Figma"],
+        links: [{ label: "Case study on LinkedIn", url: "https://www.linkedin.com/posts/faza-alega-yahya-36987130a_dibimbing-digitalskillfair41-dsf41uiux-activity-7354839461559443456-8jb1" }]
+      },
+      {
+        id: "travel",
+        title: "Tour & Travel",
+        category: "uiux",
+        context: "Bootcamp case study · Dibimbing.id",
+        year: "2025",
+        role: "UI/UX designer",
+        image: "assets/img/tour-travel.png",
+        summary: "Mobile app interface for browsing destinations and booking trips.",
+        problem: "Travellers want to find destinations and book trips in one place.",
+        solution: "Designed a mobile app with destination discovery, trip details and a booking flow.",
+        features: ["Destination discovery", "Trip details", "Booking flow"],
+        stack: ["Figma"],
+        links: [{ label: "Case study on LinkedIn", url: "https://www.linkedin.com/posts/faza-alega-yahya-36987130a_digitalskillfair37-dibimbing-digitalskillfair37-activity-7310415078795698177-75xM" }]
+      },
+      {
+        id: "smartwatch",
+        title: "Smartwatch Product Page",
+        category: "uiux",
+        context: "Bootcamp project · Dibimbing.id",
+        year: "2026",
+        role: "UI/UX designer",
+        image: "assets/img/smartwatch.jpg",
+        summary: "Product page interface for a smartwatch.",
+        problem: "A product page needs to present features clearly and lead visitors to buy.",
+        solution: "Designed a product page that highlights the smartwatch's key features with a clear visual hierarchy.",
+        features: ["Product hero and feature highlights", "Visual hierarchy for key specs"],
+        stack: ["Figma"],
+        links: [{ label: "Post on LinkedIn", url: "https://www.linkedin.com/posts/faza-alega-yahya-36987130a_dibimbing-bimbingsampekerja-bootcampdibimbing-activity-7427687359498059777-3F7-" }]
+      }
+    ];
+
+    // ===== RENDERING =====
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    function coverHTML(p) {
+      return `<div class="cover" style="--c:${COLORS[p.category]}" aria-hidden="true">
+        <div class="win"><div class="bar"><i></i><i></i><i></i></div>
+          <div class="inner"><div class="side"><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="main"><div class="stats"><span></span><span></span><span></span></div>
+              <div class="rows"><span></span><span></span><span></span><span></span><span></span><span></span></div></div></div></div>
+        <div class="label">${esc(p.coverLabel || p.title)}</div></div>`;
+    }
+    const media = (p) => p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)} preview" />` : coverHTML(p);
+
+    const grid = document.getElementById("projectGrid");
+    const filtersEl = document.getElementById("filters");
+    let active = "all";
+
+    function renderFilters() {
+      const opts = [["all", "All"], ...Object.entries(CATEGORIES)];
+      filtersEl.innerHTML = opts.map(([k, label]) => {
+        const n = k === "all" ? projects.length : projects.filter((p) => p.category === k).length;
+        return `<button class="filter" data-k="${k}" aria-pressed="${k === active}">${label}<span class="count">${n}</span></button>`;
+      }).join("");
+    }
+    function renderGrid() {
+      const list = active === "all" ? projects : projects.filter((p) => p.category === active);
+      grid.innerHTML = list.map((p) => `
+        <button class="card" data-id="${p.id}" aria-haspopup="dialog">
+          <div class="thumb">${media(p)}</div>
+          <div class="body">
+            <div class="kind" style="color:${COLORS[p.category]}">${CATEGORIES[p.category]} · ${esc(p.context)}</div>
+            <h3>${esc(p.title)}</h3>
+            <p class="sum">${esc(p.summary)}</p>
+            <div class="foot"><span>${esc(p.year)}</span><span class="more">Details →</span></div>
+          </div>
+        </button>`).join("");
+    }
+    filtersEl.addEventListener("click", (e) => {
+      const b = e.target.closest(".filter"); if (!b) return;
+      active = b.dataset.k; renderFilters(); renderGrid();
+    });
+
+    const modal = document.getElementById("projectModal");
+    function openProject(id) {
+      const p = projects.find((x) => x.id === id); if (!p) return;
+      document.getElementById("modalMedia").innerHTML = media(p);
+      document.getElementById("modalBody").innerHTML = `
+        <div class="kind" style="color:${COLORS[p.category]}">${CATEGORIES[p.category]}</div>
+        <h2 id="modalTitle">${esc(p.title)}</h2>
+        <div class="meta-row">
+          <span class="badge">${esc(p.context)}</span><span class="badge">${esc(p.year)}</span><span class="badge">${esc(p.role)}</span>
+        </div>
+        <h4>Problem</h4><p>${esc(p.problem)}</p>
+        <h4>What I built</h4><p>${esc(p.solution)}</p>
+        <h4>Key features</h4><ul>${p.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
+        <h4>Tools &amp; stack</h4><div class="meta-row">${p.stack.map((s) => `<span class="badge">${esc(s)}</span>`).join("")}</div>
+        ${p.links.length ? `<div class="modal-links">${p.links.map((l) => `<a class="btn btn-ghost" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</div>` : ""}
+        ${p.note ? `<p class="note" style="margin-top:20px">${esc(p.note)}</p>` : (p.links.length ? "" : `<p class="note" style="margin-top:20px">Demo coming soon.</p>`)}`;
+      modal.showModal();
+    }
+    grid.addEventListener("click", (e) => { const c = e.target.closest(".card"); if (c) openProject(c.dataset.id); });
+    document.getElementById("closeModal").addEventListener("click", () => modal.close());
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
+
+    renderFilters(); renderGrid();
+
+    // ===== NAV, REVEAL, CONTACT =====
+    const menuBtn = document.getElementById("menuBtn"), navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => { const o = navLinks.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", o); });
+    navLinks.addEventListener("click", (e) => { if (e.target.tagName === "A") { navLinks.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); } });
+
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value, msg = document.getElementById("message").value;
+      location.href = `mailto:fazaalega14@gmail.com?subject=${encodeURIComponent("Hello from " + name)}&body=${encodeURIComponent(msg + "\n\n" + name)}`;
+    });
+  </script>
+</body>
+</html>
